@@ -1,0 +1,8 @@
+# Your handwriting is private. Git ignores all files in this folder except the README.
+/my-handwriting/**
+!/my-handwriting/**/
+!/my-handwriting/README.md
+!/my-handwriting/samples/*/.gitkeep
+
+__pycache__/
+.DS_Store

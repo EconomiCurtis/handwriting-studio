@@ -1,0 +1,2593 @@
+{
+ "width": 816,
+ "height": 1056,
+ "guide_colors": [
+  "#1f3a5f",
+  "#2b8a5b",
+  "#3c8fc9",
+  "#42566a",
+  "#64748b",
+  "#b4c2cf",
+  "#b7860b",
+  "#c2452f",
+  "#d5dee6",
+  "#e08a3c"
+ ],
+ "sheets": {
+  "letters-lower-1": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "a",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "b",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "c",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "d",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "e",
+     "x": 96,
+     "y": 508,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "f",
+     "x": 96,
+     "y": 576,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "g",
+     "x": 96,
+     "y": 644,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "h",
+     "x": 96,
+     "y": 712,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "i",
+     "x": 96,
+     "y": 780,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "j",
+     "x": 96,
+     "y": 848,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "k",
+     "x": 96,
+     "y": 916,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "letters-lower-2": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "l",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "m",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "n",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "o",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "p",
+     "x": 96,
+     "y": 508,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "q",
+     "x": 96,
+     "y": 576,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "r",
+     "x": 96,
+     "y": 644,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "s",
+     "x": 96,
+     "y": 712,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "t",
+     "x": 96,
+     "y": 780,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "u",
+     "x": 96,
+     "y": 848,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "v",
+     "x": 96,
+     "y": 916,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "letters-lower-3": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "w",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "x",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "y",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "z",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    }
+   ]
+  },
+  "letters-upper-1": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "A",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "B",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "C",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "D",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "E",
+     "x": 96,
+     "y": 508,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "F",
+     "x": 96,
+     "y": 576,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "G",
+     "x": 96,
+     "y": 644,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "H",
+     "x": 96,
+     "y": 712,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "I",
+     "x": 96,
+     "y": 780,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "J",
+     "x": 96,
+     "y": 848,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "K",
+     "x": 96,
+     "y": 916,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "letters-upper-2": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "L",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "M",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "N",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "O",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "P",
+     "x": 96,
+     "y": 508,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "Q",
+     "x": 96,
+     "y": 576,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "R",
+     "x": 96,
+     "y": 644,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "S",
+     "x": 96,
+     "y": 712,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "T",
+     "x": 96,
+     "y": 780,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "U",
+     "x": 96,
+     "y": 848,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "V",
+     "x": 96,
+     "y": 916,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "letters-upper-3": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "W",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "X",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "Y",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "Z",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    }
+   ]
+  },
+  "letters-digits-1": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "0",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "1",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "2",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "3",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "4",
+     "x": 96,
+     "y": 508,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "5",
+     "x": 96,
+     "y": 576,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "6",
+     "x": 96,
+     "y": 644,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "7",
+     "x": 96,
+     "y": 712,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "8",
+     "x": 96,
+     "y": 780,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "9",
+     "x": 96,
+     "y": 848,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 893,
+     "midline": 874
+    }
+   ]
+  },
+  "letters-symbols-1": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "`",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "~",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "!",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "@",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "#",
+     "x": 96,
+     "y": 508,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "$",
+     "x": 96,
+     "y": 576,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "%",
+     "x": 96,
+     "y": 644,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "^",
+     "x": 96,
+     "y": 712,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "&",
+     "x": 96,
+     "y": 780,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "*",
+     "x": 96,
+     "y": 848,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "(",
+     "x": 96,
+     "y": 916,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "letters-symbols-2": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": ")",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "-",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "_",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "=",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "+",
+     "x": 96,
+     "y": 508,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "[",
+     "x": 96,
+     "y": 576,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "]",
+     "x": 96,
+     "y": 644,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "{",
+     "x": 96,
+     "y": 712,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "}",
+     "x": 96,
+     "y": 780,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "\\",
+     "x": 96,
+     "y": 848,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "|",
+     "x": 96,
+     "y": 916,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "letters-symbols-3": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": ";",
+     "x": 96,
+     "y": 236,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": ":",
+     "x": 96,
+     "y": 304,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "'",
+     "x": 96,
+     "y": 372,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "\"",
+     "x": 96,
+     "y": 440,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": ",",
+     "x": 96,
+     "y": 508,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": ".",
+     "x": 96,
+     "y": 576,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "<",
+     "x": 96,
+     "y": 644,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": ">",
+     "x": 96,
+     "y": 712,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "/",
+     "x": 96,
+     "y": 780,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "?",
+     "x": 96,
+     "y": 848,
+     "w": 57.0,
+     "h": 68,
+     "n": 12,
+     "baseline": 893,
+     "midline": 874
+    }
+   ]
+  },
+  "combos-2-1": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "th",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "he",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "in",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "er",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "an",
+     "x": 96,
+     "y": 508,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "re",
+     "x": 96,
+     "y": 576,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "on",
+     "x": 96,
+     "y": 644,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "at",
+     "x": 96,
+     "y": 712,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "en",
+     "x": 96,
+     "y": 780,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "nd",
+     "x": 96,
+     "y": 848,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "ti",
+     "x": 96,
+     "y": 916,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "combos-2-2": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "es",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "or",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "te",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "of",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "ed",
+     "x": 96,
+     "y": 508,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "is",
+     "x": 96,
+     "y": 576,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "it",
+     "x": 96,
+     "y": 644,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "al",
+     "x": 96,
+     "y": 712,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "ar",
+     "x": 96,
+     "y": 780,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "st",
+     "x": 96,
+     "y": 848,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "to",
+     "x": 96,
+     "y": 916,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "combos-2-3": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "nt",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "ng",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "se",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "ha",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "as",
+     "x": 96,
+     "y": 508,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "ou",
+     "x": 96,
+     "y": 576,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "io",
+     "x": 96,
+     "y": 644,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "le",
+     "x": 96,
+     "y": 712,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "ve",
+     "x": 96,
+     "y": 780,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "co",
+     "x": 96,
+     "y": 848,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "me",
+     "x": 96,
+     "y": 916,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "combos-2-4": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "de",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "hi",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "ri",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "ro",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "ic",
+     "x": 96,
+     "y": 508,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "ea",
+     "x": 96,
+     "y": 576,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "ch",
+     "x": 96,
+     "y": 644,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "sh",
+     "x": 96,
+     "y": 712,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "ck",
+     "x": 96,
+     "y": 780,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "qu",
+     "x": 96,
+     "y": 848,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "ll",
+     "x": 96,
+     "y": 916,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "combos-3-1": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "the",
+     "x": 96,
+     "y": 236,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "and",
+     "x": 96,
+     "y": 304,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "ing",
+     "x": 96,
+     "y": 372,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "ion",
+     "x": 96,
+     "y": 440,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "ent",
+     "x": 96,
+     "y": 508,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "her",
+     "x": 96,
+     "y": 576,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "for",
+     "x": 96,
+     "y": 644,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "tha",
+     "x": 96,
+     "y": 712,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "nth",
+     "x": 96,
+     "y": 780,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "int",
+     "x": 96,
+     "y": 848,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "ere",
+     "x": 96,
+     "y": 916,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "combos-3-2": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "tio",
+     "x": 96,
+     "y": 236,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "ter",
+     "x": 96,
+     "y": 304,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "est",
+     "x": 96,
+     "y": 372,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "ers",
+     "x": 96,
+     "y": 440,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "ati",
+     "x": 96,
+     "y": 508,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "hat",
+     "x": 96,
+     "y": 576,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "ate",
+     "x": 96,
+     "y": 644,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "all",
+     "x": 96,
+     "y": 712,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "eth",
+     "x": 96,
+     "y": 780,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "hes",
+     "x": 96,
+     "y": 848,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "ver",
+     "x": 96,
+     "y": 916,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "combos-3-3": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "his",
+     "x": 96,
+     "y": 236,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "oft",
+     "x": 96,
+     "y": 304,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "ith",
+     "x": 96,
+     "y": 372,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "fth",
+     "x": 96,
+     "y": 440,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "sth",
+     "x": 96,
+     "y": 508,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "oth",
+     "x": 96,
+     "y": 576,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "res",
+     "x": 96,
+     "y": 644,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "ont",
+     "x": 96,
+     "y": 712,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "ill",
+     "x": 96,
+     "y": 780,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "are",
+     "x": 96,
+     "y": 848,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "ess",
+     "x": 96,
+     "y": 916,
+     "w": 114.0,
+     "h": 68,
+     "n": 6,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "combos-4-1": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "tion",
+     "x": 96,
+     "y": 236,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "ings",
+     "x": 96,
+     "y": 304,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "that",
+     "x": 96,
+     "y": 372,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "with",
+     "x": 96,
+     "y": 440,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "ther",
+     "x": 96,
+     "y": 508,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "ment",
+     "x": 96,
+     "y": 576,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "ence",
+     "x": 96,
+     "y": 644,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "ight",
+     "x": 96,
+     "y": 712,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "ough",
+     "x": 96,
+     "y": 780,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "ould",
+     "x": 96,
+     "y": 848,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "ally",
+     "x": 96,
+     "y": 916,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "combos-4-2": {
+   "style": "handwriting",
+   "rows": [
+    {
+     "label": "able",
+     "x": 96,
+     "y": 236,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "here",
+     "x": 96,
+     "y": 304,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "ness",
+     "x": 96,
+     "y": 372,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "tive",
+     "x": 96,
+     "y": 440,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "ated",
+     "x": 96,
+     "y": 508,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "have",
+     "x": 96,
+     "y": 576,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "this",
+     "x": 96,
+     "y": 644,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "from",
+     "x": 96,
+     "y": 712,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "ever",
+     "x": 96,
+     "y": 780,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "less",
+     "x": 96,
+     "y": 848,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "ting",
+     "x": 96,
+     "y": 916,
+     "w": 136.8,
+     "h": 68,
+     "n": 5,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "cursive-lower-1": {
+   "style": "cursive",
+   "rows": [
+    {
+     "label": "a",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "b",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "c",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "d",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "e",
+     "x": 96,
+     "y": 508,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "f",
+     "x": 96,
+     "y": 576,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "g",
+     "x": 96,
+     "y": 644,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "h",
+     "x": 96,
+     "y": 712,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "i",
+     "x": 96,
+     "y": 780,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "j",
+     "x": 96,
+     "y": 848,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "k",
+     "x": 96,
+     "y": 916,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "cursive-lower-2": {
+   "style": "cursive",
+   "rows": [
+    {
+     "label": "l",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "m",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "n",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "o",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "p",
+     "x": 96,
+     "y": 508,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "q",
+     "x": 96,
+     "y": 576,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "r",
+     "x": 96,
+     "y": 644,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "s",
+     "x": 96,
+     "y": 712,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "t",
+     "x": 96,
+     "y": 780,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "u",
+     "x": 96,
+     "y": 848,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "v",
+     "x": 96,
+     "y": 916,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "cursive-lower-3": {
+   "style": "cursive",
+   "rows": [
+    {
+     "label": "w",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "x",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "y",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "z",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    }
+   ]
+  },
+  "cursive-upper-1": {
+   "style": "cursive",
+   "rows": [
+    {
+     "label": "A",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "B",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "C",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "D",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "E",
+     "x": 96,
+     "y": 508,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "F",
+     "x": 96,
+     "y": 576,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "G",
+     "x": 96,
+     "y": 644,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "H",
+     "x": 96,
+     "y": 712,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "I",
+     "x": 96,
+     "y": 780,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "J",
+     "x": 96,
+     "y": 848,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "K",
+     "x": 96,
+     "y": 916,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "cursive-upper-2": {
+   "style": "cursive",
+   "rows": [
+    {
+     "label": "L",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "M",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "N",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "O",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    },
+    {
+     "label": "P",
+     "x": 96,
+     "y": 508,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 553,
+     "midline": 534
+    },
+    {
+     "label": "Q",
+     "x": 96,
+     "y": 576,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 621,
+     "midline": 602
+    },
+    {
+     "label": "R",
+     "x": 96,
+     "y": 644,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 689,
+     "midline": 670
+    },
+    {
+     "label": "S",
+     "x": 96,
+     "y": 712,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 757,
+     "midline": 738
+    },
+    {
+     "label": "T",
+     "x": 96,
+     "y": 780,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 825,
+     "midline": 806
+    },
+    {
+     "label": "U",
+     "x": 96,
+     "y": 848,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 893,
+     "midline": 874
+    },
+    {
+     "label": "V",
+     "x": 96,
+     "y": 916,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 961,
+     "midline": 942
+    }
+   ]
+  },
+  "cursive-upper-3": {
+   "style": "cursive",
+   "rows": [
+    {
+     "label": "W",
+     "x": 96,
+     "y": 236,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 281,
+     "midline": 262
+    },
+    {
+     "label": "X",
+     "x": 96,
+     "y": 304,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 349,
+     "midline": 330
+    },
+    {
+     "label": "Y",
+     "x": 96,
+     "y": 372,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 417,
+     "midline": 398
+    },
+    {
+     "label": "Z",
+     "x": 96,
+     "y": 440,
+     "w": 85.5,
+     "h": 68,
+     "n": 8,
+     "baseline": 485,
+     "midline": 466
+    }
+   ]
+  }
+ }
+}
