@@ -1,12 +1,12 @@
-# Handwriting Studio
+# Handwriting Studio 
 
-Make a digital copy of your handwriting style. Provide samples of your handwritting, a model will then map that to a handwriting style, which you can tweak. Then type any text and get an SVG file that looks like you wrote it.
+Make a digital copy of your handwriting style. Provide samples of your handwriting, and a model will then map them to a handwriting style, which you can tweak. Then type any text and get a SVG file that looks like you wrote it.
 
 ![The app shows typed text in the demo handwriting](docs/images/app-overview.png)
 
 - The app is not a font. A font repeats the same letter shape. This app uses many real samples of each letter, so each letter is a little different.
-- Output to an .svg file. 
-- The SVG contains **centerlines** paths of your "handwritten" text. Perfect for a pen plotter like Axidraw. 
+- Output to a .svg file. 
+- The SVG contains **centerline** paths of your "handwritten" text. Perfect for a pen plotter like AxiDraw. 
 - This repo includes a webapp to help you customize your "handwritten" text, placing it on a custom size-&-shape page, adjusting pen-size, line-size, letter-size, handwriting style variations and variability. 
 
 **Try it now:** download [the demo app](demo/handwriting-studio-demo.html) and double-click it. The demo handwriting is invented. No person wrote it.
@@ -28,7 +28,7 @@ flowchart LR
 1. **Sample collection**. You write each letter and multi-character combination many times.
 2. **Modeling**. A model groups samples with similar shapes. Each group represents a distinct form. Together, these forms capture your personal handwriting style.
 3. **Form selection**. The more often you use a particular form, the more likely the app is to select it. You can adjust these in the webapp. 
-4. **Letter generation**. The app blends similar samples to create a new letter (or letter combo, ie "form"), introducing natural-looking variation. The more varied your samples, the more varied the app’s output.
+4. **Letter generation**. The app blends similar samples to create a new letter (or letter combo, i.e., "form"), introducing natural-looking variation. The more varied your samples, the more varied the app’s output.
 5. **Word assembly**. The app combines letters and multi-character combinations into words, introducing some randomness in how it squishes letters together to mimic natural handwriting. You can adjust the spacing and re-randomize individual words.
 
 Read [How sampling works](docs/how-sampling-works.md) for the details.
@@ -37,15 +37,15 @@ Read [How sampling works](docs/how-sampling-works.md) for the details.
 
 | Item | Requirement |
 |---|---|
-| Tablet and pen | A drawing tablet with a digital stylus, (e.g. iPad with an Apple Pencil). |
+| Tablet and pen | A drawing tablet with a digital stylus (e.g. an iPad with an Apple Pencil) |
 | Drawing app | A vector app that opens SVG or PDF files and exports SVG files |
 | Computer | macOS, Windows, or Linux |
 | Python | Version 3.9 or later. No other packages are necessary. |
 | Browser | A current version of Chrome, Edge, Firefox, or Safari |
 
-**Paper is not supported yet.** Sorry. While the sheets are US Letter sized, so you print them, the model does not yet supporting reading a scan or a photo. Use a tablet and a pen. I'll hopefully have a new system for real-handwritten samples soon. 
+**Paper is not supported yet.** Sorry. While the sheets are US Letter sized, so you can print them, the model does not yet support reading a scan or a photo. Use a tablet and a pen. I'll hopefully have a new system for real-handwritten samples soon. 
 
-You do not need a fancy GPU, or even an internet connection (besides downloading this and the requiremnts). If you run into errors that you struggle to diagnose, it helps to have at least a basic AI tool to help out. 
+You do not need a fancy GPU, or even an internet connection (besides downloading this and the requirements). If you run into errors that you struggle to diagnose, it helps to have at least a basic AI tool to help out. 
 
 
 ## Get started
@@ -138,4 +138,4 @@ This project has instructions for AI coding agents. They are short and exact, so
 - Cursive has only single letters. In cursive, the app draws numbers and symbols with the plain backup alphabet.
 - The app has samples only for the characters on a US keyboard. It draws other characters with a plain backup alphabet.
 - The model copies shape. It does not copy pen pressure or speed.
-- While the sheets are US Letter sized, so you print them, the model does not yet supporting reading a scan or a photo. Use a tablet and a pen. I'll hopefully have a new system for real-handwritten samples soon. 
+- While the sheets are US Letter sized, so you can print them, the model does not yet support reading a scan or a photo. Use a tablet and a pen. I'll hopefully have a new system for real-handwritten samples soon. 

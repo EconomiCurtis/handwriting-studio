@@ -85,7 +85,7 @@ If the text does not fit, the app continues on a new page.
 |---|---|
 | Within-style variation | 0% makes each form always look the same. 100% uses the full variation of your samples. |
 | Alternative forms | 0% uses only your most common form. 100% uses each form as often as you do. |
-| Lowercase height consistency | Corrects small letters that are too tall or too short (I appear to write very inconsistently, this control seemed to fix that issue and make the app's output look a little more realisitic)|
+| Lowercase height consistency | Corrects small letters that are too tall or too short. (I appear to write very inconsistently. This control seemed to fix that issue and make the app's output look a little more realistic.) |
 | Use learned letter combinations | Uses your 2, 3, and 4-letter combos |
 
 ### 7. Spacing
