@@ -19,6 +19,23 @@ Set up your pen tool:
 
 Do not use a brush that makes filled shapes. The model needs lines, not shapes.
 
+## Name your style
+
+Each style has its own folder in `my-handwriting/samples/`. **The folder name is the name of your style.** You see this name in the app, and the style file gets the same name.
+
+1. Make a folder in `my-handwriting/samples/`. Examples: `My handwriting`, `Anna print`, `Anna cursive`.
+2. Put all the sheets for that style in the folder.
+
+Use a different folder for each style:
+
+```text
+my-handwriting/samples/
+  Anna print/          handwriting sheets
+  Anna cursive/        cursive sheets
+```
+
+Do not put handwriting sheets and cursive sheets in the same folder.
+
 ## The sheets
 
 Each sheet is one page, 8.5 x 11 inches. Each page is one SVG file. Each folder also has one PDF with all its pages.
@@ -65,7 +82,7 @@ Each sheet has an instruction panel:
 6. Keep all ink inside the box. Undo a mistake and write the letter again.
 7. Export the **full page** as SVG. Do not crop it.
 8. Keep the sheet name in the file name. Example: `letters-lower-1.svg`.
-9. Put the file in `my-handwriting/samples/handwriting/`.
+9. Put the file in the folder of your style, for example `my-handwriting/samples/My handwriting/`.
 
 **Check your first sheet before you do more.** Run this command in the main folder:
 
@@ -110,11 +127,11 @@ The marks show only the height. A short tail does not touch the side of the box.
 4. Stop at the height of the orange mark.
 5. Do the capital letter sheets. Write each capital letter in your usual cursive style.
 6. Export each full page as SVG.
-7. Put the files in `my-handwriting/samples/cursive/`.
+7. Put the files in their own folder, for example `my-handwriting/samples/My cursive/`.
 
 Do not write cursive combos now. The project does not have sheets for them yet.
 
-> **Do not write cursive on the handwriting sheets.** The sheet name sets the style of the samples. The model keeps the two styles apart, and the app never mixes them.
+> **Do not write cursive on the handwriting sheets.** The tool uses the sheet name to know if the samples are handwriting or cursive. The app never mixes styles.
 
 ## Change the sheets
 

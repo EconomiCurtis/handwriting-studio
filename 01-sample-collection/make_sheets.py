@@ -179,7 +179,7 @@ def page(set_id, title, labels, cols, n, total, sheet):
                 ey = MIDLINE if high else (MIDLINE + BASELINE) / 2
                 o += line(x + cw - 3, y + ey - 4, x + cw - 3, y + ey + 4, MID, 1.6)
         rows.append(dict(label=label, x=x0, y=y, w=round(cw, 4), h=ROW, n=cols, baseline=y + BASELINE, midline=y + MIDLINE))
-    o += text(LEFT, H - 32, f'Put "{sheet}" in the file name when you save.', 9, SOFT)
+    o += text(LEFT, H - 32, f'Put "{sheet}" in the file name when you save. Put the file in the folder with the name of your style.', 9, SOFT)
     o += text(RIGHT, H - 32, 'Handwriting Studio', 9, SOFT, 'normal', 'end')
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" '
            f'width="8.5in" height="11in" viewBox="0 0 {W} {H}">\n<title>{sheet}</title>\n'

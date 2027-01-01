@@ -1,14 +1,16 @@
 # Step 3. The app
 
-The app changes typed text into handwriting. It is one HTML file. It does not need a server or a network. It does need your style model, based on your handwriting samples. 
+The app changes typed text into handwriting. It is one HTML file. It does not need a server or a network. It does need at least one style file, based on your handwriting samples. 
 
 ## Make the app
 
 ```bash
-python3 03-app/build_app.py --model my-handwriting/handwriting-model.js --out my-handwriting/handwriting-studio.html
+python3 03-app/build_app.py --styles my-handwriting/styles --out my-handwriting/handwriting-studio.html
 ```
 
-Double-click the HTML file to open it.
+The app contains all the style files in the `styles` folder. Double-click the HTML file to open it.
+
+Click **?** next to a control to read what it does.
 
 ## The parts of the app
 
@@ -20,12 +22,18 @@ Parts 4 to 8 are in the left panel. Scroll down to see them.
 
 <img src="../docs/images/app-style.png" width="320" alt="The Style section"> <img src="../docs/images/app-cursive-page.png" width="420" alt="The same text in the demo cursive">
 
-Select **Handwriting** or **Cursive**. You see this part only if your model has both styles.
+Select a style in the menu. Each style is one style file.
 
-- The app defaults to handwriting.
+| Button | Function |
+|---|---|
+| Add style | Opens one or more style files, for example from a different person. The browser keeps them for this app file. |
+| Save style file | Saves the selected style as a file that you can send. It includes your letter edits. |
+| Remove this style | Removes a style that you added. You see this button only for added styles. |
+
 - The full page uses one style. The app never mixes them.
 - When you switch, your text and settings stay. The app draws the page again.
 - **Undo** goes back to the style before.
+- If you add a style with a name that is already in the menu, it replaces the first one.
 - Cursive has no number or symbol sheets. The app draws these characters with the plain backup alphabet.
 - The app does not join cursive letters yet (getting to it soon, hopefully).
 
@@ -83,10 +91,11 @@ If the text does not fit, the app continues on a new page.
 
 | Control | Function |
 |---|---|
-| Within-style variation | 0% makes each form always look the same. 100% uses the full variation of your samples. |
-| Alternative forms | 0% uses only your most common form. 100% uses each form as often as you do. |
-| Lowercase height consistency | Corrects small letters that are too tall or too short. (I appear to write very inconsistently. This control seemed to fix that issue and make the app's output look a little more realistic.) |
-| Use learned letter combinations | Uses your 2, 3, and 4-letter combos |
+| Sample variety | How many of the style's samples the app uses. 100% uses all of them. Lower values make letters more alike. |
+| Stroke variation | Bends the lines of each letter a little, so no two look exactly the same. It starts at 0%. Increase it until it looks correct to you. |
+| Alternative forms | 0% uses only the most common form of each letter. 100% mixes the forms as often as they appear in the style's samples. |
+| Lowercase height | Corrects small letters that are too tall or too short. (I appear to write very inconsistently. This control seemed to fix that issue and make the app's output look a little more realistic.) |
+| Use letter combinations | Uses the 2, 3, and 4-letter combos in the style |
 
 ### 7. Spacing
 
@@ -111,7 +120,7 @@ Click **Edit** to correct a form:
 
 **Restore original** removes your changes. Your samples do not change.
 
-The browser keeps your edits for this model. Click **Save edits to file** to make a copy. If you build a new model, the old edits do not apply to it.
+The browser keeps your edits for this style. Click **Save edits to file** to make a copy. If you build the style again with other samples, the old edits do not apply to it.
 
 ### 9. Page tools
 
@@ -151,4 +160,4 @@ Do a test on one page before you plot a large job.
 
 ## Saved work
 
-The browser saves your text, settings, and page. They come back when you open the app again. If you clear the browser data, you lose them. Export the pages that you want to keep.
+The browser saves your text, settings, and page. They come back when you open the app again. They belong to this app file, in this folder. If you move the file or change its name, the app starts with a new page. If you clear the browser data, you lose them. Export the pages that you want to keep.

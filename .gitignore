@@ -2,7 +2,11 @@
 /my-handwriting/**
 !/my-handwriting/**/
 !/my-handwriting/README.md
-!/my-handwriting/samples/*/.gitkeep
+!/my-handwriting/samples/.gitkeep
+
+# A style file contains a person's handwriting. Only the invented demo styles are public.
+*.style.json
+!/demo/styles/*.style.json
 
 __pycache__/
 .DS_Store

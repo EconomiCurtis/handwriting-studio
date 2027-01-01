@@ -25,9 +25,12 @@ def width(strokes):
     return max(p[0] for s in strokes for p in s)
 
 
+def demo(kind):
+    return json.loads((ROOT / f'demo/styles/Demo {kind}.style.json').read_text(encoding='utf-8'))
+
+
 def sampling():
-    model = json.loads((ROOT / 'demo/model.js').read_text(encoding='utf-8')[len('window.HANDWRITING_MODEL='):-2])
-    model = model['styles']['handwriting']
+    model = demo('handwriting')
     g = model['glyphs']['a']
     t, o = ms.text, ''
     for i, title in enumerate(('1. Your samples', '2. Forms', '3. New letter', '4. New word')):
@@ -47,12 +50,13 @@ def sampling():
         o += t(306, y - 2, f'Form {i + 1}', 12, INK, 'bold') + t(306, y + 14, f'{f["n"]} of 12 ({round(f["n"] / .12)}%)', 11, SOFT)
     o += t(250, 208, 'The model finds each shape', 11, SOFT) + t(250, 222, 'and how often you use it.', 11, SOFT)
     f = g[0]
-    i = next(k for k, v in enumerate(f['neighbors']) if v)
-    a, b = f['samples'][i], f['samples'][f['neighbors'][i][0]]
-    mix = [[(p[0] * .7 + q[0] * .3, p[1] * .7 + q[1] * .3) for p, q in zip(s, u)] for s, u in zip(a, b)]
-    o += draw(a, 490, 96, 34, '#9bb0b3') + t(531, 88, '+', 18, SOFT, 'bold') + draw(b, 558, 96, 34, '#9bb0b3')
-    o += t(488, 152, '=', 18, SOFT, 'bold') + draw(mix, 514, 164, 46, A, 2.8)
-    o += t(476, 208, 'The app picks one sample and', 11, SOFT) + t(476, 222, 'mixes in a similar one.', 11, SOFT)
+    a, rest = f['samples'][f['medoid']], f['samples']
+    o += draw(a, 490, 116, 46, A, 2.8) + f'<path d="M544 92l8 6l-8 6" stroke="{SOFT}" stroke-width="2" fill="none"/>'
+    # Two samples give one direction of change. Move the chosen sample along it.
+    for n, (i, j) in enumerate(((0, 1), (2, 3), (4, 5))):
+        new = [[(p[0] + u[0] - v[0], p[1] + u[1] - v[1]) for p, u, v in zip(*s)] for s in zip(a, rest[i], rest[j])]
+        o += draw(new, 572 + n * 38, 110, 30, A, 2.2)
+    o += t(476, 208, 'The app picks one sample.', 11, SOFT) + t(476, 222, 'You can add stroke variation.', 11, SOFT)
     x = 706
     for label, color in (('st', A), ('at', B), ('ion', '#3c6fae')):
         s = model['glyphs'][label][0]['samples'][1]
@@ -61,6 +65,24 @@ def sampling():
     o += t(702, 208, 'It moves letters & letter-combos', 11, SOFT) + t(702, 222, 'together to look natural.', 11, SOFT)
     o += t(702, 236, 'You can adjust this.', 11, SOFT)
     save('how-sampling-works.svg', 920, 250, o)
+
+
+def styles():
+    o, t = '', ms.text
+    for row, (style, labels) in enumerate((('handwriting', ('a', 'y', 'z', 'th', 'ing')), ('cursive', ('a', 'b', 'f', 'y', 'z')))):
+        data, y, x = demo(style), 24 + row * 150, 150
+        o += t(20, y + 50, style.capitalize(), 15, INK, 'bold') + t(20, y + 68, f'{data["samples"]} samples', 11, SOFT) + t(20, y + 82, f'{data["forms"]} forms', 11, SOFT)
+        for label in labels:
+            forms = data['glyphs'][label]
+            w = 72 * len(forms)
+            o += ms.box(x, y, w, 126) + t(x + 8, y + 16, label, 12, INK, 'bold')
+            for i, f in enumerate(forms):
+                s = f['samples'][f['medoid']]
+                xs = [p[0] for st in s for p in st]
+                o += draw(s, x + i * 72 + 36 - (max(xs) + min(xs)) * 12.5, y + 74, 25, (A, B)[i % 2], 2)
+                o += t(x + i * 72 + 36, y + 117, f'{f["n"]} of {data["counts"][label]}', 10, SOFT, anchor='middle')
+            x += w + 12
+    save('what-is-a-style.svg', 920, 312, o)
 
 
 def cursive_ways():
@@ -105,6 +127,7 @@ def cursive_joins():
 
 if __name__ == '__main__':
     sampling()
+    styles()
     cursive_ways()
     cursive_joins()
-    print('Wrote 3 diagrams.')
+    print('Wrote 4 diagrams.')

@@ -18,7 +18,6 @@ def main():
     info = json.loads((SHEETS / 'sheets.json').read_text(encoding='utf-8'))
     r = random.Random(20)
     out = ROOT / 'demo' / 'samples'
-    out.mkdir(parents=True, exist_ok=True)
     for sheet, data in info['sheets'].items():
         blank = next((SHEETS / 'sheets').rglob(sheet + '.svg'))
         ink = []
@@ -35,8 +34,11 @@ def main():
                 ink += [f'<path d="{hand.path(s, k, x, y)}"/>' for s in strokes]
         svg = blank.read_text(encoding='utf-8')
         svg = svg.replace('inkscape:label="handwriting"></g>', f'inkscape:label="handwriting" {STYLE}>\n' + '\n'.join(ink) + '\n</g>')
-        (out / f'{sheet}-demo.svg').write_text(svg, encoding='utf-8')
-        print('Wrote', f'demo/samples/{sheet}-demo.svg')
+        # The folder name is the style name.
+        file = out / f'Demo {data["style"]}' / f'{sheet}-demo.svg'
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(svg, encoding='utf-8')
+        print('Wrote', file.relative_to(ROOT))
 
 
 if __name__ == '__main__':

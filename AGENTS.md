@@ -4,7 +4,7 @@ Read this file first. Then read only the task file that you need. Do the steps i
 
 ## Purpose
 
-This project turns handwriting samples (SVG) into a model, and puts the model into a one-file web app. The app exports centerline SVG.
+This project turns handwriting samples (SVG) into style files, and puts the styles into a one-file web app. The app exports centerline SVG.
 
 ## Select a task
 
@@ -22,11 +22,11 @@ This project turns handwriting samples (SVG) into a model, and puts the model in
 2. Do not change the user's sample files. If a sample is bad, tell the user to write it again.
 3. Do not invent samples to replace missing letters.
 4. Do not use demo files as the user's handwriting.
-5. Do not mix handwriting and cursive. Do not rename a sheet to change its style.
+5. Each folder in `my-handwriting/samples/` is one style, and the folder name is the style name. Do not mix handwriting and cursive in one folder. Do not rename a sheet.
 6. Do not install packages. The tools use only standard Python.
 7. Run all commands from the main folder of the project.
 8. Use the last line that a tool prints as the result. `RESULT: OK` is a pass. Other results are a failure.
-9. Do not read these files. They are very large: `*model.js`, `*.html` in `demo/` and `my-handwriting/`, and all completed SVG sheets.
+9. Do not read these files. They are very large: `*.style.json`, `*.html` in `demo/` and `my-handwriting/`, and all completed SVG sheets.
 
 ## Requirements
 
@@ -40,8 +40,8 @@ This project turns handwriting samples (SVG) into a model, and puts the model in
 |---|---|
 | `01-sample-collection/make_sheets.py` | Makes the blank sheets, `sheets.json`, and the PDFs |
 | `01-sample-collection/sheets.json` | Position and label of each box |
-| `02-model/build_model.py` | Checks samples. Builds the model. |
+| `02-model/build_model.py` | Checks samples. Builds the style files. |
 | `03-app/src/` | Source of the app |
-| `03-app/build_app.py` | Puts the app and a model into one HTML file |
-| `my-handwriting/samples/handwriting/` | Input: completed handwriting sheets |
-| `my-handwriting/samples/cursive/` | Input: completed cursive sheets |
+| `03-app/build_app.py` | Puts the app and the style files into one HTML file |
+| `my-handwriting/samples/<style name>/` | Input: completed sheets for one style |
+| `my-handwriting/styles/` | Output: one `.style.json` file for each style |

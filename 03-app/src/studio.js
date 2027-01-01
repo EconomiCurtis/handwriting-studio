@@ -41,7 +41,7 @@ function cutLeadIn(st,kind){
  if(kind==='rise'||kind==='run'){const y=st[0][1]+(kind==='rise'?.35:.12)*(st[peak][1]-st[0][1]);return st.slice(st.findIndex(p=>p[1]<=y))}
  return kind==='loop'&&firstCrossing(st)||st.slice(peak);
 }
-// Samples in a form are blended point by point, so keep the point count.
+// Samples in a form are compared point by point, so keep the point count.
 function resample(st,n){
  const at=[0];for(let i=1;i<st.length;i++)at.push(at[i-1]+Math.hypot(st[i][0]-st[i-1][0],st[i][1]-st[i-1][1]));
  let j=1;return Array.from({length:n},(_,k)=>{const d=at.at(-1)*k/(n-1);while(j<st.length-1&&at[j]<d)j++;const t=(d-at[j-1])/(at[j]-at[j-1]||1);return [0,1].map(a=>st[j-1][a]+t*(st[j][a]-st[j-1][a]))});
@@ -54,11 +54,33 @@ function trimForm(key,g,trim){
  if(median(g.samples.map(s=>s[0][0][1]))<-.45||median(cut.map((s,i)=>box(s).x1-g.samples[i][0][0][0]))<.26)return g; // just above the short entry of a print l
  return {...g,trimmed:true,samples:cut.map((s,i)=>{const r=[resample(s[0],g.samples[i][0].length),...s.slice(1)],x=box(r).x1;return r.map(st=>st.map(p=>[p[0]-x,p[1]]))})};
 }
-// Handwriting and cursive are separate sets of samples. The app draws a page from one
-// set only, so the two styles never mix. Handwriting is the default.
-const STYLES=window.HANDWRITING_MODEL.styles;
-const styleSamples=name=>({...STYLES[name],glyphs:Object.fromEntries(Object.entries(STYLES[name].glyphs).map(([key,groups])=>[key,groups.map(g=>trimForm(key,g,STYLES[name].trimLeadIns))]))});
-let style=STYLES.handwriting?'handwriting':'cursive',learned=styleSamples(style);
+// A style is one file: a name and all the forms. build_app.py puts style files in the
+// page, and the user can add more. The app draws a page from one style only, so styles
+// never mix.
+const builtIn=window.HANDWRITING_STYLES,STYLES=new Map(builtIn.map(s=>[s.name,s]));
+const styleSamples=name=>{const s=STYLES.get(name);return {...s,glyphs:Object.fromEntries(Object.entries(s.glyphs).map(([key,groups])=>[key,groups.map(g=>trimForm(key,g,s.trimLeadIns))]))}};
+let style=builtIn[0].name,learned=styleSamples(style);
+// Accept only versions with the recorded stroke and point structure.
+function validVersion(v,base){return Array.isArray(v)&&v.length===base.length&&v.every((st,j)=>Array.isArray(st)&&st.length===base[j].length&&st.every(p=>Array.isArray(p)&&p.length===2&&p.every(x=>Number.isFinite(x)&&Math.abs(x)<20)))}
+// Check a file from the user and keep only the parts that the app uses.
+function readStyle(text){
+ const need=(ok,why)=>{if(!ok)throw Error(why)};
+ let a;try{a=JSON.parse(text)}catch{}
+ need(a&&a.type==='handwriting-studio-style','it is not a style file');
+ const name=String(a.name??'').trim().slice(0,80);need(name,'the style has no name');
+ const glyphs={},counts={};let samples=0,forms=0;
+ for(const [key,groups] of Object.entries(a.glyphs??{})){
+  need(key&&key.length<=8&&key!=='__proto__'&&Array.isArray(groups)&&groups.length,'the file is damaged');
+  glyphs[key]=groups.map(g=>{
+   const first=g?.samples?.[0];
+   need(Array.isArray(first)&&first.length&&first.every(st=>Array.isArray(st)&&st.length>1)&&g.samples.every(v=>validVersion(v,first)),'the file is damaged');
+   return {n:g.samples.length,medoid:g.samples[g.medoid]?g.medoid:0,samples:g.samples};
+  });
+  counts[key]=glyphs[key].reduce((n,g)=>n+g.n,0);samples+=counts[key];forms+=groups.length;
+ }
+ need(samples,'the style has no letters');
+ return {type:a.type,version:1,name,kind:a.kind==='cursive'?'cursive':'handwriting',id:String(a.id??name).slice(0,60),samples,labels:Object.keys(glyphs).length,forms,trimLeadIns:a.trimLeadIns!==false,counts,glyphs};
+}
 function learnKey(c){return c==='’'||c==='‘'?"'":c==='“'||c==='”'?'"':c==='\u2013'||c==='\u2014'?'-':c}
 // Normalized units are based on the median x-height of the actual training set.
 // Leave heights in a natural band completely untouched; soften only the tails.
@@ -109,7 +131,56 @@ function regularizeBody(key,strokes,strength){
  // leave their shape unchanged rather than guess at individual body bounds.
  return strokes;
 }
-function makeGlyph(c,seed,size,variation,variants,heightConsistency=75){
+// ---- Stroke variation ----
+// New shapes come from the differences between real samples, not from random jitter.
+// Each form has a mean shape. Each sample differs from that mean in its own way. The
+// app adds a random mix of those differences to the chosen sample, so strokes bend
+// where this hand really varies. At 100%, two versions of one sample differ about as
+// much as two real samples do.
+const normal=r=>clamp(Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r()),-2,2);
+const formDiffs=new WeakMap();
+function differences(g){
+ let d=formDiffs.get(g);
+ if(!d){
+  const mean=g.samples[0].map((st,j)=>st.map((_,k)=>[0,1].map(a=>g.samples.reduce((t,s)=>t+s[j][k][a],0)/g.samples.length)));
+  formDiffs.set(g,d=g.samples.map(s=>s.map((st,j)=>st.map((p,k)=>[p[0]-mean[j][k][0],p[1]-mean[j][k][1]]))));
+ }
+ return d;
+}
+// A form with few samples shows few differences. It borrows the usual size of this
+// hand's slow bends: the average height shift, and waves of 1 to BENDS half-turns.
+const BENDS=3,wave=(m,k,n)=>m?Math.cos(Math.PI*m*k/(n-1)):1;
+const styleBends=new WeakMap();
+function usualBends(){
+ let out=styleBends.get(learned);
+ if(!out){
+  const sum=Array.from({length:BENDS+1},()=>[0,0]);let count=0;
+  for(const groups of Object.values(learned.glyphs))for(const g of groups){
+   if(g.samples.length<4)continue;
+   for(const d of differences(g))for(const st of d){
+    const n=st.length;if(n<2)continue;count+=1-1/g.samples.length;
+    for(let m=0;m<=BENDS;m++)for(const a of [0,1]){const c=st.reduce((t,p,k)=>t+p[a]*wave(m,k,n),0)*(m?2:1)/n;sum[m][a]+=c*c}
+   }
+  }
+  styleBends.set(learned,out=sum.map(v=>v.map(x=>count?Math.sqrt(x/count):0)));
+ }
+ return out;
+}
+function varyStrokes(g,strokes,amount,r){
+ if(!amount)return strokes;
+ const n=g.samples.length,own=(n-1)/(n+1),diffs=differences(g),bends=usualBends();
+ const mix=diffs.map(()=>n>1?normal(r)*Math.sqrt(own/(n-1)):0),rest=Math.sqrt(1-own),lift=normal(r)*bends[0][1];
+ return strokes.map((st,j)=>{
+  let length=0;for(let k=1;k<st.length;k++)length+=Math.hypot(st[k][0]-st[k-1][0],st[k][1]-st[k-1][1]);
+  const small=Math.min(1,length/2),turns=bends.slice(1).map(b=>b.map(x=>x*small*normal(r))); // dots stay dots
+  return st.map((p,k)=>[0,1].map(a=>{
+   let d=a?lift:0;turns.forEach((t,m)=>d+=t[a]*wave(m+1,k,st.length));
+   d*=rest;diffs.forEach((s,i)=>d+=mix[i]*s[j][k][a]);
+   return p[a]+d*amount;
+  }));
+ });
+}
+function makeGlyph(c,seed,size,variation,variants,heightConsistency=75,wiggle=0){
  let r=rng(seed),v=variation/100, key=learnKey(c), groups=learned.glyphs[key];
  if(groups){
   const total=groups.reduce((n,g)=>n+g.n,0);
@@ -117,14 +188,11 @@ function makeGlyph(c,seed,size,variation,variants,heightConsistency=75){
   let index=0, u=r()*total;
   if(r()<variants/100)for(let i=0;i<groups.length;i++){u-=groups[i].n;if(u<0){index=i;break}}
   const g=groups[index], n=g.samples.length, i=Math.floor(r()*n), draw=g.samples[i], med=g.samples[g.medoid];
-  const choices=g.neighbors[i], near=choices.length?g.samples[choices[Math.floor(r()*choices.length)]]:draw;
-  const blend=choices.length?(.12+r()*.23):0;
-  // Nearby same-form interpolation, not pointwise jitter. Preserve stroke count and ordering.
-  const sampled=draw.map((st,j)=>st.map((p,k)=>[0,1].map(axis=>{
-    const sample=p[axis]*(1-blend)+near[j][k][axis]*blend;
-    return med[j][k][axis]*(1-v)+sample*v;
-  })));
-  const corrected=regularizeBody(key,sampled,heightConsistency);
+  // At 100% this is exactly the chosen sample; at zero it is the most typical one.
+  const sampled=draw.map((st,j)=>st.map((p,k)=>[0,1].map(axis=>med[j][k][axis]*(1-v)+p[axis]*v)));
+  // A separate random stream: moving the slider bends the same letters further.
+  const varied=varyStrokes(g,sampled,wiggle/100,rng(seed^0x2545f491));
+  const corrected=regularizeBody(key,varied,heightConsistency);
   const paths=corrected.map(st=>smooth(st.map(([x,y])=>[x*size,y*size])));
   return {paths,b:box(paths.map(p=>p.samples)),x:0,y:0,key,form:index,learned:true};
  }
@@ -195,7 +263,7 @@ function firstContact(letters,g,dy,r,orderFloor){
 function makeWord(word,seed,size,s){
  let r=rng(seed),letters=[],maxx=0;
  for(const c of groupsFor(word,s.joins??true,rng(seed^0x5bd1e995))){
-  let g=makeGlyph(c,Math.floor(r()*4294967295),size,s.variation,s.variants,s.heightConsistency??75);
+  let g=makeGlyph(c,Math.floor(r()*4294967295),size,s.variation,s.variants,s.heightConsistency??75,s.wiggle??0);
   if(!letters.length){g.x=-g.b.x1;letters.push(g);maxx=globalBox(g).x2;continue}
   const prev=letters.at(-1),safe=maxx+s.pen+CLEARANCE+size*.11-g.b.x1;
   const rad=s.pen+CLEARANCE+.001;
@@ -232,7 +300,7 @@ function makeWord(word,seed,size,s){
 // Words are immutable once made, so typing or changing the page only builds new ones.
 const wordCache=new Map();
 function cachedWord(word,seed,size,s){
- const config=[size,s.pen,s.variation,s.variants,s.heightConsistency,s.tracking,s.joins].join();
+ const config=[size,s.pen,s.variation,s.variants,s.heightConsistency,s.wiggle,s.tracking,s.joins].join();
  let words=wordCache.get(config);
  if(!words){if(wordCache.size>1)wordCache.delete(wordCache.keys().next().value);wordCache.set(config,words=new Map())}
  const key=seed+' '+word;let w=words.get(key);
@@ -241,7 +309,7 @@ function cachedWord(word,seed,size,s){
 }
 const defaults=[[.025,.025],[.975,.025],[.975,.975],[.025,.975]],MAX_POINTS=32;
 let poly=defaults.map(a=>a.slice()),editing=false,drag=-1,activeVertex=-1,baseSeed=60422,selected=new Set(),locked=new Set(),seeds={},rendered=[],effectiveSize=5,history=[],future=[],lastText=$('text').value;
-function settings(){let val=id=>Number($(id).value);return {W:Math.max(40,Math.min(500,val('width')||150)),H:Math.max(40,Math.min(500,val('height')||115)),shape:$('shape').value,margin:val('margin'),pen:val('pen'),size:val('size'),variation:val('variation'),variants:val('variants'),heightConsistency:val('heightConsistency'),wordgap:val('wordgap'),tracking:val('tracking'),lines:val('lines'),fit:$('fit').checked,lineMm:$('linePreset').value==='auto'?0:clamp(val('lineMm')||7.14,3,25),firstLine:Math.max(0,val('firstLine')||0),leftEdge:Math.max(0,val('leftEdge')||0),joins:$('joins').checked}}
+function settings(){let val=id=>Number($(id).value);return {W:Math.max(40,Math.min(500,val('width')||150)),H:Math.max(40,Math.min(500,val('height')||115)),shape:$('shape').value,margin:val('margin'),pen:val('pen'),size:val('size'),variation:val('variation'),variants:val('variants'),heightConsistency:val('heightConsistency'),wiggle:val('wiggle'),wordgap:val('wordgap'),tracking:val('tracking'),lines:val('lines'),fit:$('fit').checked,lineMm:$('linePreset').value==='auto'?0:clamp(val('lineMm')||7.14,3,25),firstLine:Math.max(0,val('firstLine')||0),leftEdge:Math.max(0,val('leftEdge')||0),joins:$('joins').checked}}
 function intervals(y,s){const {W,H,shape}=s;if(y<0||y>H)return [];if(shape==='rectangle')return [[0,W]];if(shape==='circle'){let a=Math.sqrt(Math.max(0,1-((y-H/2)/(H/2))**2));return [[W*(1-a)/2,W*(1+a)/2]]}let xs=[];for(let i=0;i<poly.length;i++){let [a,b]=poly[i],[c,d]=poly[(i+1)%poly.length];b*=H;d*=H;if((b<=y&&y<d)||(d<=y&&y<b))xs.push(W*(a+(c-a)*(y-b)/(d-b)))}xs.sort((a,b)=>a-b);let out=[];for(let i=0;i+1<xs.length;i+=2)out.push([xs[i],xs[i+1]]);return out}
 function usable(y1,y2,s){let m=s.margin+s.pen/2+FLAT_TOL+.002;let top=y1-m,bottom=y2+m;let ys=[top,bottom];if(s.shape==='circle')ys.push((top+bottom)/2);if(s.shape==='polygon')for(let p of poly){let y=p[1]*s.H;if(y>top&&y<bottom)ys.push(y-.00001,y+.00001)}let a=intervals(ys[0],s);for(let y of ys.slice(1)){let bs=intervals(y,s),out=[];for(let x of a)for(let b of bs){let left=Math.max(x[0],b[0]),right=Math.min(x[1],b[1]);if(right>left)out.push([left,right])}a=out}return a.map(([l,r])=>[l+m,r-m]).filter(([l,r])=>l<r)}
 function tokens(){let out=[],idx=0;const src=$('text').value;for(let m of src.matchAll(/[^\s]+|\n/g)){if(m[0]==='\n')out.push({newline:true});else out.push({id:idx++,text:m[0],start:m.index,end:m.index+m[0].length})}return out}
@@ -309,8 +377,8 @@ function layout(s,size,singlePage=false){
  }
  return {placed,overflow:words.length-count,step,safeStep,manualBreaks:items.filter(t=>t.newline).length};
 }
-function snapshot(){return {style,formsRev,baseSeed,seeds:{...seeds},locked:[...locked],selected:[...selected],rendered:rendered.slice(),effectiveSize,over,packedPen,layoutStep,safeStep,fitFailed,manualBreaks,poly:poly.map(p=>p.slice()),settings:Object.fromEntries(['text','width','height','shape','margin','pen','size','variation','variants','heightConsistency','wordgap','tracking','lines','linePreset','lineMm','firstLine','leftEdge'].map(id=>[id,$(id).value])),fit:$('fit').checked,joins:$('joins').checked}}
-function restore(a){if(timer){clearTimeout(timer);timer=null}if(a.style!==style&&STYLES[a.style])useStyle(a.style);baseSeed=a.baseSeed;seeds=a.seeds;locked=new Set(a.locked);selected=new Set(a.selected);rendered=a.rendered;effectiveSize=a.effectiveSize;over=a.over;packedPen=a.packedPen??.3;layoutStep=a.layoutStep??0;safeStep=a.safeStep??layoutStep;fitFailed=a.fitFailed??false;manualBreaks=a.manualBreaks??0;poly=a.poly;activeVertex=-1;drag=-1;for(let [id,v] of Object.entries(a.settings))$(id).value=v;$('fit').checked=a.fit;$('joins').checked=a.joins??true;if($('shape').value!=='polygon')editing=false;lastText=$('text').value;draw();updateValues();if((a.formsRev??0)!==formsRev)reflow()}
+function snapshot(){return {style,formsRev,baseSeed,seeds:{...seeds},locked:[...locked],selected:[...selected],rendered:rendered.slice(),effectiveSize,over,packedPen,layoutStep,safeStep,fitFailed,manualBreaks,poly:poly.map(p=>p.slice()),settings:Object.fromEntries(['text','width','height','shape','margin','pen','size','variation','variants','heightConsistency','wiggle','wordgap','tracking','lines','linePreset','lineMm','firstLine','leftEdge'].map(id=>[id,$(id).value])),fit:$('fit').checked,joins:$('joins').checked}}
+function restore(a){if(timer){clearTimeout(timer);timer=null}if(a.style!==style&&STYLES.has(a.style))useStyle(a.style);baseSeed=a.baseSeed;seeds=a.seeds;locked=new Set(a.locked);selected=new Set(a.selected);rendered=a.rendered;effectiveSize=a.effectiveSize;over=a.over;packedPen=a.packedPen??.3;layoutStep=a.layoutStep??0;safeStep=a.safeStep??layoutStep;fitFailed=a.fitFailed??false;manualBreaks=a.manualBreaks??0;poly=a.poly;activeVertex=-1;drag=-1;for(let [id,v] of Object.entries(a.settings))$(id).value=v;$('fit').checked=a.fit;$('joins').checked=a.joins??true;if($('shape').value!=='polygon')editing=false;lastText=$('text').value;draw();updateValues();if((a.formsRev??0)!==formsRev)reflow()}
 function pushHistory(a){history.push(a);if(history.length>50)history.shift();future=[]}
 function checkpoint(){flushLayout();typingUntil=0;pushHistory(snapshot())}
 // One undo step per burst of typing. The textarea already holds the new text
@@ -320,7 +388,7 @@ function checkpointTyping(){
  if(Date.now()>typingUntil){const a=snapshot();a.settings.text=lastText;pushHistory(a)}
  typingUntil=Date.now()+1000;
 }
-function updateValues(){let s=settings();for(let k of ['margin','pen','size'])$(k+'Val').textContent=(k==='pen'?s[k].toFixed(2):s[k].toFixed(1))+' mm';for(let k of ['variation','variants','heightConsistency','wordgap','lines'])$(k+'Val').textContent=s[k]+'%';
+function updateValues(){let s=settings();for(let k of ['margin','pen','size'])$(k+'Val').textContent=(k==='pen'?s[k].toFixed(2):s[k].toFixed(1))+' mm';for(let k of ['variation','variants','heightConsistency','wiggle','wordgap','lines'])$(k+'Val').textContent=s[k]+'%';
  $('linesVal').textContent=layoutStep.toFixed(1)+' mm';$('sizeNumber').value=s.size;$('lineNumber').value=Number($('lineMm').value).toFixed(2);
  const ruled=s.lineMm>0;$('autoLines').hidden=ruled;$('ruledLines').hidden=!ruled;$('fit').disabled=ruled;
  $('lineHint').textContent=ruled&&safeStep>s.lineMm+.05?'Tall and hanging letters can reach neighboring lines at this size, as in ordinary handwriting. For no contact at all, use about '+Math.max(1,Math.floor(s.size*s.lineMm/safeStep*20)/20)+' mm letters.':ruled?'Letters stay clear of the lines above and below.':'';
@@ -415,9 +483,9 @@ function wordSignature(w){return JSON.stringify(w.letters.map(l=>[fmt(w.x+l.x),f
 function findRewriteCandidate(w,others,s,nextSeed=()=>(Math.random()*4294967295)>>>0){
  const region=w.rewriteRegion??{left:w.x+w.b.x1,right:w.slot[1],top:w.b.y1-.12*w.size,bottom:w.b.y2+.12*w.size};
  const oldSig=wordSignature(w);
- // With both variation controls zero and no combinations there is exactly one draw.
+ // With all variation controls zero and no combinations there is exactly one draw.
  // Still try once, because the current word may have been composed with other settings.
- const tries=s.variation===0&&s.variants===0&&!s.joins?1:64;
+ const tries=s.variation===0&&s.variants===0&&s.wiggle===0&&!s.joins?1:64;
  for(let k=0;k<tries;k++){
   const seed=nextSeed(),a=makeWord(w.text,seed,w.size,s);
   const x=region.left-a.b.x1;
@@ -523,7 +591,7 @@ $('paper').addEventListener('pointermove',e=>{
 });
 function finishDrag(){if(drag<0)return;drag=-1;clearTimeout(timer);timer=null;reflow()}
 $('paper').addEventListener('pointerup',finishDrag);$('paper').addEventListener('pointercancel',finishDrag);
-for(let id of ['width','height','shape','margin','size','variation','variants','heightConsistency','wordgap','tracking','lines','lineMm','firstLine','leftEdge','fit','joins']){
+for(let id of ['width','height','shape','margin','size','variation','variants','heightConsistency','wiggle','wordgap','tracking','lines','lineMm','firstLine','leftEdge','fit','joins']){
  $(id).addEventListener('input',()=>{if(id==='shape'&&$('shape').value!=='polygon'){editing=false;activeVertex=-1}updateValues();schedule()})
 }
 $('sizeNumber').addEventListener('change',()=>{$('size').value=Number($('sizeNumber').value)||5;updateValues();schedule()});
@@ -558,33 +626,89 @@ function showForms(){
   const t=document.createElement('span');t.textContent=g.n+' / '+total+' samples · '+Math.round(100*g.n/total)+'%'+(g.edited?' · edited':'');const edit=document.createElement('button');edit.textContent='Edit';edit.setAttribute('aria-label','Edit form '+(i+1)+' of '+key);edit.onclick=()=>openEditor(key,i);row.append(svg,t,edit);grid.append(row);
  }
 }
+const added=new Map(); // styles that the user added to this app, by name
 function showStyle(){
  $('modelInfo').textContent=samplesText(learned.samples)+' · '+learned.labels+' characters and combinations · '+learned.forms+' forms';
- $('style').value=style;
+ $('style').replaceChildren(...[...STYLES.keys()].map(name=>{const opt=document.createElement('option');opt.value=opt.textContent=name;return opt}));
+ $('style').value=style;$('removeStyle').hidden=!added.has(style);
  $('inspectLabel').replaceChildren(...Object.keys(learned.glyphs).sort((a,b)=>a.length-b.length||a.localeCompare(b)).map(key=>{const opt=document.createElement('option');opt.value=key;opt.textContent=key+' ('+learned.counts[key]+')';return opt}));
  $('inspectLabel').value=learned.glyphs.a?'a':Object.keys(learned.glyphs)[0];showForms();
 }
-$('modelName').textContent=window.HANDWRITING_MODEL.name;
-$('styleSection').hidden=Object.keys(STYLES).length<2;
 $('inspectLabel').addEventListener('change',showForms);showStyle();
 
-$('downloadModel').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(window.HANDWRITING_MODEL)],{type:'application/json'}));a.download='handwriting-model.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 
 // ---- Letter form editor ----
 // Edits replace individual recorded versions of a form. The model file is untouched:
 // only changed versions are stored, keyed by letter, form and version number.
-// Letter edits belong to the exact samples of one style. The page belongs to the handwriting name,
-// so the text stays when the model is built again from more samples.
+// Letter edits belong to the exact samples of one style. The page belongs to the app file,
+// so the text stays when a style is built again from more samples.
 const formsKey=()=>'handwriting-studio-letter-edits:'+learned.id,copyGlyphs=()=>Object.fromEntries(Object.entries(learned.glyphs).map(([k,g])=>[k,g.slice()]));
 let formEdits={},baseGlyphs=copyGlyphs();
-const styleEdits={}; // edits of each style, also when the browser cannot store them
+const styleEdits={}; // edits of each style by id, also when the browser cannot store them
 // Change the samples and letter edits. The caller draws the page again.
 function useStyle(name){
- styleEdits[style]={edits:formEdits,rev:formsRev};
+ styleEdits[learned.id]={edits:formEdits,rev:formsRev};
  style=name;learned=styleSamples(name);baseGlyphs=copyGlyphs();formEdits={};formsRev=0;wordCache.clear();
- $('formsStatus').textContent='';showStyle();loadForms(styleEdits[name]);
+ $('formsStatus').textContent='';showStyle();loadForms(styleEdits[learned.id]);
 }
-$('style').addEventListener('change',()=>{const name=$('style').value;checkpoint();useStyle(name);reflow()});
+$('style').addEventListener('change',()=>{const name=$('style').value;checkpoint();useStyle(name);$('styleStatus').textContent='';reflow()});
+
+// ---- Style files ----
+// The browser keeps added styles for this app file, so they are there on the next open.
+const PAGE=decodeURIComponent(location.pathname);
+function styleStore(mode,run){
+ return new Promise((done,fail)=>{
+  const open=indexedDB.open('handwriting-studio',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('styles');
+  open.onerror=()=>fail(open.error);
+  open.onsuccess=()=>{const db=open.result,t=db.transaction('styles',mode),q=run(t.objectStore('styles'));t.oncomplete=()=>{db.close();done(q.result)};t.onerror=t.onabort=()=>{db.close();fail(t.error)}};
+ });
+}
+const storeStyles=()=>styleStore('readwrite',s=>s.put([...added.values()],PAGE)).then(()=>true,()=>false);
+function putStyle(s){added.set(s.name,s);STYLES.set(s.name,s)}
+async function addStyles(files){
+ const names=[],problems=[];let replaced=false;flushLayout();const before=snapshot();
+ for(const file of files){
+  try{const s=readStyle(await file.text());replaced||=STYLES.has(s.name);putStyle(s);names.push(s.name)}
+  catch(e){problems.push(file.name+' was not added: '+e.message+'.')}
+ }
+ if(names.length){
+  // Undo cannot go back to a style that was replaced.
+  if(replaced){history=[];future=[]}else pushHistory(before);
+  useStyle(names.at(-1));reflow();saveNow();
+  if(!await storeStyles())problems.push('This browser could not keep the style. Add it again the next time.');
+ }
+ $('styleStatus').textContent=[names.length?'Added: '+names.join(', ')+'.':'',...problems].filter(Boolean).join(' ');
+}
+$('addStyle').onclick=()=>$('styleFile').click();
+$('styleFile').addEventListener('change',()=>{const files=[...$('styleFile').files];$('styleFile').value='';if(files.length)addStyles(files)});
+$('removeStyle').onclick=async()=>{
+ const name=style,own=builtIn.find(s=>s.name===name);
+ if(!confirm('Remove "'+name+'" from this app? Your style file does not change.'))return;
+ flushLayout();added.delete(name);if(own)STYLES.set(name,own);else STYLES.delete(name);
+ history=[];future=[];useStyle(own?name:builtIn[0].name);reflow();saveNow();
+ $('styleStatus').textContent=await storeStyles()?'Removed: '+name+'.':'This browser could not remove the style.';
+};
+// The saved file contains the letter edits, so the other person gets the corrected letters.
+function styleFile(){
+ const s=STYLES.get(style);if(!Object.keys(formEdits).length)return s;
+ const round=x=>Math.round(x*1e4)/1e4;
+ return {...s,id:s.id.slice(0,40)+'-'+formsRev.toString(36),trimLeadIns:false,glyphs:Object.fromEntries(Object.entries(learned.glyphs).map(([k,groups])=>[k,groups.map(({n,medoid,samples})=>({n,medoid,samples:samples.map(v=>v.map(st=>st.map(p=>p.map(round))))}))]))};
+}
+$('saveStyle').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(styleFile())],{type:'application/json'}));a.download=style.replace(/[\\/:*?"<>|]/g,'-')+'.style.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+
+// ---- Help boxes ----
+// Each (?) button opens its text next to the button. The browser closes it on Esc or a click elsewhere.
+window.addEventListener('scroll',()=>{for(const t of document.querySelectorAll('.helpBox:popover-open'))t.hidePopover()});
+for(const b of document.querySelectorAll('.help')){
+ const text=$(b.getAttribute('popovertarget'));
+ text.addEventListener('toggle',e=>{
+  if(e.newState!=='open')return;
+  const r=b.getBoundingClientRect(),h=text.offsetHeight,below=r.bottom+6;
+  text.style.left=clamp(r.left-20,8,Math.max(8,innerWidth-text.offsetWidth-8))+'px';
+  text.style.top=(below+h>innerHeight-8?Math.max(8,r.top-h-6):below)+'px';
+ });
+}
 // Points along st where it meets another stroke (or itself), as fractional indexes.
 function crossings(sample,j){
  const st=sample[j],out=[];
@@ -625,8 +749,6 @@ function applyCut(sample,plan){
 function movePoint(sample,j,i,dx,dy,reach){
  return sample.map((st,k)=>k!==j?st:st.map((p,m)=>{const d=Math.abs(m-i);if(d>reach)return p;const w=.5*(1+Math.cos(Math.PI*d/(reach+1)));return [p[0]+dx*w,p[1]+dy*w]}));
 }
-// Accept only versions with the recorded stroke and point structure.
-function validVersion(v,base){return Array.isArray(v)&&v.length===base.length&&v.every((st,j)=>Array.isArray(st)&&st.length===base[j].length&&st.every(p=>Array.isArray(p)&&p.length===2&&p.every(x=>Number.isFinite(x)&&Math.abs(x)<20)))}
 function cleanEdits(raw){
  const out={};let count=0,skipped=0;
  for(const [key,forms] of Object.entries(raw??{}))for(const [f,versions] of Object.entries(forms??{}))for(const [i,v] of Object.entries(versions??{})){
@@ -733,7 +855,7 @@ $('loadForms').onclick=()=>$('formsFile').click();
 $('formsFile').addEventListener('change',async()=>{
  const file=$('formsFile').files[0];$('formsFile').value='';if(!file)return;
  try{
-  const a=JSON.parse(await file.text()),{edits,count,skipped}=cleanEdits(a.type==='handwriting-studio-letter-edits'?a.edits:null);
+  const a=JSON.parse(await file.text()),{edits,count,skipped}=cleanEdits(['handwriting-studio-letter-edits','handwriting-studio-forms-v1'].includes(a.type)?a.edits:null);
   if(!count){$('formsStatus').textContent='That file has no letter edits that match this handwriting.';return}
   const merged=structuredClone(formEdits);for(const k in edits)merged[k]={...merged[k],...edits[k]};
   if(commitForms(merged))$('formsStatus').textContent='Loaded '+count+' edited versions'+(skipped?'; '+skipped+' did not match and were skipped.':'.');
@@ -742,14 +864,14 @@ $('formsFile').addEventListener('change',async()=>{
 
 // Autosave: keep the exact drawing in this browser, including rewritten words.
 // Flattened samples are bulky and derivable, so store only each path's d string.
-const SAVE_KEY='handwriting-studio-page:'+window.HANDWRITING_MODEL.name,shapes=()=>'2:'+learned.id; // new samples redraw the page
+const SAVE_KEY='handwriting-studio-page:'+PAGE,shapes=()=>'3:'+learned.id; // new samples redraw the page
 function packWords(words){return words.map(w=>({...w,letters:w.letters.map(l=>({...l,paths:l.paths.map(p=>p.d)}))}))}
 function pathPoints(d){return [...d.matchAll(/[MQL]([^MQL]*)/g)].map(m=>m[1].trim().split(/\s+/).slice(0,2).map(Number))}
 function unpackWords(words){return words.map(w=>({...w,letters:w.letters.map(l=>({...l,paths:l.paths.map(d=>smooth(pathPoints(d)))}))}))}
-let saveTimer=null,lastSaved=null;
+let saveTimer=null,lastSaved=null,ready=false;
 function saveData(){const a=snapshot();a.rendered=packWords(a.rendered);return JSON.stringify({...a,shapes:shapes(),page:currentPage,includeBoundary:$('includeBoundary').checked})}
 function saveNow(){
- clearTimeout(saveTimer);saveTimer=null;flushLayout();
+ clearTimeout(saveTimer);saveTimer=null;if(!ready)return;flushLayout();
  const data=saveData();
  // Skip unchanged state so closing an idle second tab cannot overwrite newer work.
  if(data===lastSaved)return;
@@ -777,6 +899,11 @@ for(const e of document.querySelectorAll('input,select,textarea'))e.autocomplete
 $('includeBoundary').addEventListener('change',queueSave);
 window.addEventListener('pagehide',saveNow);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow()});
-loadForms();
-if(!loadSaved())reflow();
-lastSaved=saveData();
+// Get the added styles first, because the saved page can use one of them.
+(async()=>{
+ try{for(const s of await styleStore('readonly',s=>s.get(PAGE))??[])putStyle(readStyle(JSON.stringify(s)))}catch(e){console.warn('Could not load the added styles',e)}
+ learned=styleSamples(style);baseGlyphs=copyGlyphs();showStyle();
+ loadForms();
+ if(!loadSaved())reflow();
+ lastSaved=saveData();ready=true;
+})();

@@ -13,17 +13,23 @@ sys.path[:0] = [str(ROOT / '02-model'), str(ROOT / 'demo')]
 import build_model as bm  # noqa: E402
 import demo_hand as hand  # noqa: E402
 
-DEMO = (ROOT / 'demo/samples/letters-lower-1-demo.svg').read_text(encoding='utf-8')
+CURSIVE = ROOT / 'demo/samples/Demo cursive'
+DEMO = (ROOT / 'demo/samples/Demo handwriting/letters-lower-1-demo.svg').read_text(encoding='utf-8')
 
 
 def run(files, *args):
+    """Put each sheet in a style folder, run the tool, and return {kind: style}. A name with "/" sets its own folder."""
     with tempfile.TemporaryDirectory() as tmp:
         for name, svg in files.items():
-            (Path(tmp) / name).write_text(svg, encoding='utf-8')
-        out = Path(tmp) / 'model.js'
-        p = subprocess.run([sys.executable, str(BUILD), tmp, *(args or ['--out', str(out)])], capture_output=True, text=True)
-        model = json.loads(out.read_text()[len('window.HANDWRITING_MODEL='):-2])['styles'] if out.exists() else None
-        return p.returncode, p.stdout, model
+            f = Path(tmp, 'samples', name if '/' in name else f'{"My cursive" if "cursive" in name else "My handwriting"}/{name}')
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(svg, encoding='utf-8')
+        out = Path(tmp) / 'styles'
+        p = subprocess.run([sys.executable, str(BUILD), str(Path(tmp) / 'samples'), *(args or ['--out', str(out)])], capture_output=True, text=True)
+        styles = [(f.name, json.loads(f.read_text(encoding='utf-8'))) for f in sorted(out.glob('*'))]
+        for name, style in styles:
+            assert name == style['name'] + '.style.json'
+        return p.returncode, p.stdout, {s['kind']: s for _, s in styles} or None
 
 
 class Sheets(unittest.TestCase):
@@ -119,13 +125,33 @@ class Cursive(unittest.TestCase):
         self.assertTrue(model['cursive']['trimLeadIns'])
 
     def test_styles_never_mix(self):
-        cursive = (ROOT / 'demo/samples/cursive-lower-1-demo.svg').read_text(encoding='utf-8')
+        cursive = (CURSIVE / 'cursive-lower-1-demo.svg').read_text(encoding='utf-8')
         _, _, print_only = run({'letters-lower-1.svg': DEMO})
         _, _, cursive_only = run({'cursive-lower-1.svg': cursive})
         code, out, both = run({'letters-lower-1.svg': DEMO, 'cursive-lower-1.svg': cursive})
         self.assertEqual(code, 0, out)
-        self.assertEqual(list(both), ['handwriting', 'cursive'])
+        self.assertEqual({s['name'] for s in both.values()}, {'My handwriting', 'My cursive'})
         self.assertEqual(both, {**print_only, **cursive_only})
+
+    def test_folder_is_one_style(self):
+        cursive = (CURSIVE / 'cursive-lower-1-demo.svg').read_text(encoding='utf-8')
+        code, out, styles = run({'Anna/letters-lower-1.svg': DEMO, 'Anna/cursive-lower-1.svg': cursive})
+        self.assertEqual((code, styles), (1, None))
+        self.assertIn('Each folder is one style', out)
+        code, out, styles = run({'./letters-lower-1.svg': DEMO})
+        self.assertEqual((code, styles), (1, None))
+        self.assertIn('The folder name is the name of your style', out)
+
+    def test_app_has_all_style_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'app.html'
+            cmd = [sys.executable, str(ROOT / '03-app/build_app.py'), '--out', str(out), '--styles']
+            p = subprocess.run([*cmd, str(ROOT / 'demo/styles')], capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn('Styles in the app: Demo handwriting, Demo cursive.', p.stdout)
+            self.assertEqual(out.read_text(encoding='utf-8'), (ROOT / 'demo/handwriting-studio-demo.html').read_text(encoding='utf-8'))
+            p = subprocess.run([*cmd, tmp], capture_output=True, text=True)
+            self.assertIn('No style files', p.stderr)
 
 
 if __name__ == '__main__':

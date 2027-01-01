@@ -4,9 +4,8 @@ Put your handwriting files in this folder. Git ignores them.
 
 | Folder or file | Contents |
 |---|---|
-| `samples/handwriting/` | Your completed handwriting sheets (SVG) |
-| `samples/cursive/` | Your completed cursive sheets (SVG) |
-| `handwriting-model.js` | The model that you build |
+| `samples/<style name>/` | Your completed sheets (SVG). Make one folder for each style. |
+| `styles/` | The style files that you build. You can also put style files from other people here. |
 | `handwriting-studio.html` | The app with your handwriting |
 
-**Do not share these files if you want to keep your handwriting private.** The model and the app contain the shape of your letters.
+**Do not share these files if you want to keep your handwriting private.** The style files and the app contain the shape of your letters.

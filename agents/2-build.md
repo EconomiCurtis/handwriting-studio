@@ -1,32 +1,26 @@
-# Task 2. Build the model and the app
+# Task 2. Build the style files and the app
 
 **Before you start:** task 1 must end with `RESULT: OK`.
 
 ## Steps
 
-1. Build the model:
+1. Build the style files:
 
    ```bash
-   python3 02-model/build_model.py my-handwriting/samples --out my-handwriting/handwriting-model.js --name "My handwriting"
+   python3 02-model/build_model.py my-handwriting/samples --out my-handwriting/styles
    ```
 
-   The last line must start with `RESULT: OK. Wrote`.
+   The last line must start with `RESULT: OK. Wrote`. The folder `my-handwriting/styles` has one file for each style.
 
-2. Build the app:
+2. If the output has the line `Also in this folder, not changed`, show it to the user. These files are from other people, or from styles with an old name. Do not delete them. The app will contain them.
+
+3. Build the app:
 
    ```bash
-   python3 03-app/build_app.py --model my-handwriting/handwriting-model.js --out my-handwriting/handwriting-studio.html
+   python3 03-app/build_app.py --styles my-handwriting/styles --out my-handwriting/handwriting-studio.html
    ```
 
-   The last line must start with `RESULT: OK. Wrote`.
-
-3. Read the line `Forms found in ...` for each style.
-
-   | Styles in the model | Result in the app |
-   |---|---|
-   | Handwriting only | The app has no style switch |
-   | Handwriting and cursive | The app starts with handwriting. The user can switch to cursive. |
-   | Cursive only | The app uses cursive |
+   The last line must start with `RESULT: OK. Wrote`. The line before it shows the styles in the app. The first style is the default.
 
 4. Check that Git ignores the private files:
 
@@ -42,7 +36,11 @@
 
 ## If the user adds more samples
 
-Do task 1 and task 2 again. Use the same `--name`. The app then keeps the user's text. Letter edits from the old model do not apply to the new model. Tell the user this before you build.
+Do task 1 and task 2 again. Use the same folder names and the same `--out` paths. The app then keeps the user's text. Letter edits for a style do not apply after its samples change. Tell the user this before you build.
+
+## If the user has a style file from a different person
+
+Tell the user to click **Add style** in the app. Or put the file in `my-handwriting/styles` and do step 3 again.
 
 ## Done when
 
